@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Cuestionario: Servidores Rackeables</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0c111f 0%, #12172c 100%);
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+            padding: 2rem 1rem;
+            color: #eef2ff;
+        }
+
+        .quiz-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: rgba(20, 28, 45, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 120, 255, 0.25);
+            overflow: hidden;
+            padding: 1.8rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #2a3b66;
+            padding-bottom: 1.2rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #b0d4ff, #4f9eff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .sub {
+            color: #99a7c9;
+            font-size: 0.95rem;
+            margin-top: 0.3rem;
+        }
+
+        .instructions {
+            background: #0f172ed9;
+            padding: 1rem 1.5rem;
+            border-radius: 1.2rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid #2c7be5;
+            font-size: 0.92rem;
+            line-height: 1.4;
+        }
+
+        .section {
+            margin: 1.5rem 0;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            background: #1f2a46;
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+            margin-bottom: 1rem;
+            color: #c6ddff;
+        }
+
+        .question-card {
+            background: #11182dd9;
+            border-radius: 1.3rem;
+            margin-bottom: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            transition: all 0.2s ease;
+            border: 1px solid #2a3860;
+            box-shadow: 0 6px 12px -8px rgba(0,0,0,0.4);
+        }
+
+        .question-card:hover {
+            border-color: #3b7eff;
+            background: #131c36;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            color: #eef3ff;
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .q-num {
+            background: #2a3e6b;
+            border-radius: 30px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            margin-left: 0.5rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            cursor: pointer;
+            padding: 0.5rem 0.8rem;
+            border-radius: 1rem;
+            transition: background 0.15s;
+            background: #0b1125;
+            border: 1px solid #2a345b;
+        }
+
+        .option:hover {
+            background: #1a2442;
+            border-color: #5a7dcf;
+        }
+
+        input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1.2rem;
+            height: 1.2rem;
+            border: 2px solid #6c80b0;
+            border-radius: 50%;
+            margin-top: 0.1rem;
+            cursor: pointer;
+            background: #0f1428;
+            transition: 0.1s;
+            flex-shrink: 0;
+        }
+
+        input[type="radio"]:checked {
+            background-color: #2c7be5;
+            border-color: #2c7be5;
+            box-shadow: inset 0 0 0 3px #0f1428;
+        }
+
+        .option label {
+            flex: 1;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            cursor: pointer;
+            color: #dfe7ff;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .btn {
+            border: none;
+            background: #232e4e;
+            color: white;
+            font-weight: 600;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: #2c5cf0;
+            box-shadow: 0 5px 12px #1e3a8a40;
+        }
+
+        .btn-primary:hover {
+            background: #1f47c0;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: #2f3b60;
+        }
+
+        .btn-secondary:hover {
+            background: #3e4c78;
+        }
+
+        .results {
+            background: #0a1122e6;
+            backdrop-filter: blur(12px);
+            border-radius: 1.5rem;
+            margin-top: 2rem;
+            padding: 1.2rem;
+            border: 1px solid #2e4a7a;
+        }
+
+        .score-board {
+            text-align: center;
+            padding: 0.8rem;
+            background: #030717;
+            border-radius: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .score-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #facc15;
+        }
+
+        .feedback-item {
+            font-size: 0.85rem;
+            padding: 0.6rem;
+            border-bottom: 1px solid #253c66;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            align-items: baseline;
+        }
+
+        .correct-badge {
+            color: #6ee7b7;
+            font-weight: bold;
+        }
+
+        .incorrect-badge {
+            color: #f87171;
+            font-weight: bold;
+        }
+
+        .answer-detail {
+            font-family: monospace;
+            background: #00000033;
+            padding: 0.2rem 0.5rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+
+        hr {
+            border-color: #2a4870;
+            margin: 0.5rem 0;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 2rem;
+            color: #6e7b9e;
+        }
+
+        @media (max-width: 650px) {
+            .quiz-container {
+                padding: 1rem;
+            }
+            .question-card {
+                padding: 1rem;
+            }
+            .btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-container">
+    <div class="header">
+        <h1>📡 Servidores Rackeables</h1>
+        <div class="sub">Arquitectura, redundancia, gestión remota y mejores prácticas</div>
+    </div>
+    <div class="instructions">
+        🧠 <strong>Instrucciones:</strong> Selecciona la respuesta correcta para cada una de las 15 preguntas. Basado en normativas IEC, tecnologías Hot‑swap, RAID, gestión OOB y recomendaciones del video "El camino del reparador". Al finalizar presiona <strong>"✅ Calificar examen"</strong> para obtener tu puntaje y revisar las respuestas correctas. ¡Pon a prueba tu conocimiento sobre servidores rackeables!
+    </div>
+
+    <form id="quizForm">
+        <div class="section">
+            <div class="section-title">🖥️ Cuestionario de Servidores Rackeables</div>
+
+            <!-- Pregunta 1 -->
+            <div class="question-card" data-qid="1">
+                <div class="question-text"><span class="q-num">Pregunta 1</span> ¿Cuál es el ancho estándar de los bastidores (racks) para los que están diseñados estos servidores?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q1" value="a" id="q1a"><label for="q1a">A) 17 pulgadas.</label></div>
+                    <div class="option"><input type="radio" name="q1" value="b" id="q1b"><label for="q1b">B) 19 pulgadas.</label></div>
+                    <div class="option"><input type="radio" name="q1" value="c" id="q1c"><label for="q1c">C) 21 pulgadas.</label></div>
+                    <div class="option"><input type="radio" name="q1" value="d" id="q1d"><label for="q1d">D) 24 pulgadas.</label></div>
+                </div>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div class="question-card" data-qid="2">
+                <div class="question-text"><span class="q-num">Pregunta 2</span> Según la normativa IEC 60297, ¿a cuánto equivale exactamente una unidad de rack (1U)?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q2" value="a" id="q2a"><label for="q2a">A) 1.5 pulgadas (38.1 mm).</label></div>
+                    <div class="option"><input type="radio" name="q2" value="b" id="q2b"><label for="q2b">B) 1.75 pulgadas (44.45 mm).</label></div>
+                    <div class="option"><input type="radio" name="q2" value="c" id="q2c"><label for="q2c">C) 2.0 pulgadas (50.8 mm).</label></div>
+                    <div class="option"><input type="radio" name="q2" value="d" id="q2d"><label for="q2d">D) 1.85 pulgadas (46.99 mm).</label></div>
+                </div>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div class="question-card" data-qid="3">
+                <div class="question-text"><span class="q-num">Pregunta 3</span> ¿Qué función cumple la memoria RAM de tipo ECC en un servidor empresarial?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q3" value="a" id="q3a"><label for="q3a">A) Duplicar la velocidad de procesamiento de datos.</label></div>
+                    <div class="option"><input type="radio" name="q3" value="b" id="q3b"><label for="q3b">B) Permitir el intercambio de módulos sin apagar el equipo.</label></div>
+                    <div class="option"><input type="radio" name="q3" value="c" id="q3c"><label for="q3c">C) Detectar y corregir errores de bits para garantizar la integridad de los datos.</label></div>
+                    <div class="option"><input type="radio" name="q3" value="d" id="q3d"><label for="q3d">D) Reducir el consumo eléctrico del sistema de memoria.</label></div>
+                </div>
+            </div>
+
+            <!-- Pregunta 4 -->
+            <div class="question-card" data-qid="4">
+                <div class="question-text"><span class="q-num">Pregunta 4</span> ¿Qué capacidad técnica permite cambiar un componente, como un disco duro o un ventilador, mientras el servidor sigue operando?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q4" value="a" id="q4a"><label for="q4a">A) Virtualización por hardware.</label></div>
+                    <div class="option"><input type="radio" name="q4" value="b" id="q4b"><label for="q4b">B) Gestión fuera de banda (OOB).</label></div>
+                    <div class="option"><input type="radio" name="q4" value="c" id="q4c"><label for="q4c">C) Tecnología Hot-swap (sustitución en caliente).</label></div>
+                    <div class="option"><input type="radio" name="q4" value="d" id="q4d"><label for="q4d">D) Configuración LACP.</label></div>
+                </div>
+            </div>
+
+            <!-- Pregunta 5 -->
+            <div class="question-card" data-qid="5">
+                <div class="question-text"><span class="q-num">Pregunta 5</span> En cuanto a las fuentes de alimentación (PSU), ¿qué significa una configuración de redundancia N+1 o 1+1?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q5" value="a" id="q5a"><label for="q5a">A) Que el servidor consume el doble de energía para ser más rápido.</label></div>
+                    <div class="option"><input type="radio" name="q5" value="b" id="q5b"><label for="q5b">B) Que existe una fuente de reserva para mantener el equipo encendido si una falla.</label></div>
+                    <div class="option"><input type="radio" name="q5" value="c" id="q5c"><label for="q5c">C) Que ambas fuentes deben ser de fabricantes distintos por seguridad.</label></div>
+                    <div class="option"><input type="radio" name="q5" value="d" id="q5d"><label for="q5d">D) Que el servidor solo puede encender si ambas fuentes están conectadas.</label></div>
+                </div>
+            </div>
+
+            <!-- Pregunta 6 -->
+            <div class="question-card" data-qid="6">
+                <div class="question-text"><span class="q-num">Pregunta 6</span> De acuerdo con el video "El camino del reparador", ¿cuánto tiempo aproximado puede tardar un servidor en ponerse en funcionamiento total tras un apagado completo debido a sus comprobaciones internas?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q6" value="a" id="q6a"><label for="q6a">A) 5 minutos.</label></div>
+                    <div class="option"><input type="radio" name="q6" value="b" id="q6b"><label for="q6b">B) 10 minutos.</label></div>
+                    <div class="option"><input type="radio" name="q6" value="c" id="q6c"><label for="q6c">C) 20 minutos.</label></div>
+                    <div class="option"><input type="radio" name="q6" value="d" id="q6d"><label for="q6d">D) 45 minutos.</label></div>
+                </div>
+            </div>
+
+            <!-- Pregunta 7 -->
+            <div class="question-card" data-qid="7">
+                <div class="question-text"><span class="q-num">Pregunta 7</span> ¿Por qué los servidores suelen emitir un ruido muy fuerte al momento de arrancar?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q7" value="a" id="q7a"><label for="q7a">A) Porque el sistema operativo es muy pesado.</label></div>
+                    <div class="option"><input type="radio" name="q7" value="b" id="q7b"><label for="q7b">B) Porque los discos rígidos giran a máxima velocidad para calentarse.</label></div>
+                    <div class="option"><input type="radio" name="q7" value="c" id="q7c"><label for="q7c">C) Porque el servidor coloca los ventiladores a máximas revoluciones para comprobar su funcionamiento.</label></div>
+                    <div class="option"><input type="radio" name="q7" value="d" id="q7d"><label for="q7d">D) Porque las fuentes de alimentación liberan energía acumulada.</label></div>
+                </div>
+            </div>
+
+            <!-- Pregunta 8 -->
+            <div class="question-card" data-qid="8">
+                <div class="question-text"><span class="q-num">Pregunta 8</span> En el panel frontal, ¿qué indica generalmente un LED de color ámbar?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q8" value="a" id="q8a"><label for="q8a">A) Que el sistema funciona correctamente.</label></div>
+                    <div class="option"><input type="radio" name="q8" value="b" id="q8b"><label for="q8b">B) Una advertencia o aviso de que algo requiere atención.</label></div>
+                    <div class="option"><input type="radio" name="q8" value="c" id="q8c"><label for="q8c">C) Un fallo crítico de hardware que requiere apagado inmediato.</label></div>
+                    <div class="option"><input type="radio" name="q8" value="d" id="q8d"><label for="q8d">D) Que el servidor está en modo de ahorro de energía.</label></div>
+                </div>
+            </div>
+
+            <!-- Pregunta 9 -->
+            <div class="question-card" data-qid="9">
+                <div class="question-text"><span class="q-num">Pregunta 9</span> ¿Cómo se denomina a la gestión que permite a un técnico reiniciar o reparar un servidor de forma remota, incluso si el sistema operativo ha fallado?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q9" value="a" id="q9a"><label for="q9a">A) Gestión dentro de banda.</label></div>
+                    <div class="option"><input type="radio" name="q9" value="b" id="q9b"><label for="q9b">B) Gestión fuera de banda (Out-of-band / OOB).</label></div>
+                    <div class="option"><input type="radio" name="q9" value="c" id="q9c"><label for="q9c">C) Acceso por consola local VGA.</label></div>
+                    <div class="option"><input type="radio" name="q9" value="d" id="q9d"><label for="q9d">D) Redundancia de datos RAID.</label></div>
+                </div>
+            </div>
+
+            <!-- Pregunta 10 -->
+            <div class="question-card" data-qid="10">
+                <div class="question-text"><span class="q-num">Pregunta 10</span> ¿Para qué tipo de tareas es ideal un servidor de formato 1U debido a su alta densidad?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q10" value="a" id="q10a"><label for="q10a">A) Alojamiento de cientos de sitios web (servidores web/front-end).</label></div>
+                    <div class="option"><input type="radio" name="q10" value="b" id="q10b"><label for="q10b">B) Entrenamiento de modelos masivos de inteligencia artificial.</label></div>
+                    <div class="option"><input type="radio" name="q10" value="c" id="q10c"><label for="q10c">C) Almacenamiento denso con más de 24 discos de 3.5".</label></div>
+                    <div class="option"><input type="radio" name="q10" value="d" id="q10d"><label for="q10d">D) Estaciones de trabajo de alto rendimiento gráfico (HPC).</label></div>
+                </div>
+            </div>
+
+            <!-- Pregunta 11 -->
+            <div class="question-card" data-qid="11">
+                <div class="question-text"><span class="q-num">Pregunta 11</span> ¿Qué equipo de protección personal menciona el técnico en el video para evitar daños por estática durante el mantenimiento?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q11" value="a" id="q11a"><label for="q11a">A) Casco y botas con punta de acero.</label></div>
+                    <div class="option"><input type="radio" name="q11" value="b" id="q11b"><label for="q11b">B) Pulsera antiestática y talonera antiestática.</label></div>
+                    <div class="option"><input type="radio" name="q11" value="c" id="q11c"><label for="q11c">C) Guantes térmicos gruesos de cuero.</label></div>
+                    <div class="option"><input type="radio" name="q11" value="d" id="q11d"><label for="q11d">D) Gafas de seguridad y mascarilla.</label></div>
+                </div>
+            </div>
+
+            <!-- Pregunta 12 -->
+            <div class="question-card" data-qid="12">
+                <div class="question-text"><span class="q-num">Pregunta 12</span> ¿En qué consiste la tecnología "Memory Mirroring" mencionada en las fuentes?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q12" value="a" id="q12a"><label for="q12a">A) En aumentar la frecuencia de la memoria RAM al doble.</label></div>
+                    <div class="option"><input type="radio" name="q12" value="b" id="q12b"><label for="q12b">B) En crear una copia exacta de los datos en la memoria para que, si un módulo falla, otro tome el control.</label></div>
+                    <div class="option"><input type="radio" name="q12" value="c" id="q12c"><label for="q12c">C) En proyectar el estado de la memoria en la pantalla frontal del rack.</label></div>
+                    <div class="option"><input type="radio" name="q12" value="d" id="q12d"><label for="q12d">D) En utilizar la memoria RAM como si fuera un disco duro de alta velocidad.</label></div>
+                </div>
+            </div>
+
+            <!-- Pregunta 13 -->
+            <div class="question-card" data-qid="13">
+                <div class="question-text"><span class="q-num">Pregunta 13</span> ¿Cuál es la utilidad del "botón de localización" en el panel frontal de un servidor?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q13" value="a" id="q13a"><label for="q13a">A) Formatear los discos duros automáticamente.</label></div>
+                    <div class="option"><input type="radio" name="q13" value="b" id="q13b"><label for="q13b">B) Enviar una señal GPS a la central del fabricante.</label></div>
+                    <div class="option"><input type="radio" name="q13" value="c" id="q13c"><label for="q13c">C) Encender una luz específica para identificar físicamente la máquina en un rack lleno de servidores idénticos.</label></div>
+                    <div class="option"><input type="radio" name="q13" value="d" id="q13d"><label for="q13d">D) Apagar el servidor de forma remota.</label></div>
+                </div>
+            </div>
+
+            <!-- Pregunta 14 -->
+            <div class="question-card" data-qid="14">
+                <div class="question-text"><span class="q-num">Pregunta 14</span> ¿Qué tecnología se utiliza para distribuir los datos entre varios discos físicos para que, si uno falla, la información pueda reconstruirse?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q14" value="a" id="q14a"><label for="q14a">A) NVMe.</label></div>
+                    <div class="option"><input type="radio" name="q14" value="b" id="q14b"><label for="q14b">B) RAID.</label></div>
+                    <div class="option"><input type="radio" name="q14" value="c" id="q14c"><label for="q14c">C) ECC.</label></div>
+                    <div class="option"><input type="radio" name="q14" value="d" id="q14d"><label for="q14d">D) LACP.</label></div>
+                </div>
+            </div>
+
+            <!-- Pregunta 15 -->
+            <div class="question-card" data-qid="15">
+                <div class="question-text"><span class="q-num">Pregunta 15</span> ¿Cuál es una práctica de seguridad crítica recomendada inmediatamente después de instalar un servidor?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q15" value="a" id="q15a"><label for="q15a">A) Desactivar todos los ventiladores para ahorrar energía.</label></div>
+                    <div class="option"><input type="radio" name="q15" value="b" id="q15b"><label for="q15b">B) Cambiar las credenciales (contraseñas) por defecto de las interfaces de gestión.</label></div>
+                    <div class="option"><input type="radio" name="q15" value="c" id="q15c"><label for="q15c">C) Abrir todos los puertos de red para facilitar el acceso.</label></div>
+                    <div class="option"><input type="radio" name="q15" value="d" id="q15d"><label for="q15d">D) Quitar las fuentes redundantes para tener repuestos a mano.</label></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button type="button" class="btn btn-primary" id="submitQuiz">✅ Calificar examen</button>
+            <button type="button" class="btn btn-secondary" id="resetQuiz">⟳ Reiniciar respuestas</button>
+        </div>
+    </form>
+
+    <div id="resultArea" class="results" style="display: none;"></div>
+    <footer>📌 Basado en normativa IEC 60297, tecnologías Hot‑swap, RAID, ECC, gestión OOB y prácticas recomendadas. Selecciona una opción por pregunta.</footer>
+</div>
+
+<script>
+    // Mapa de respuestas correctas (según clave proporcionada)
+    const correctAnswers = {
+        q1: 'b',   // 19 pulgadas
+        q2: 'b',   // 1.75 pulgadas (44.45 mm)
+        q3: 'c',   // Detectar y corregir errores de bits
+        q4: 'c',   // Hot-swap
+        q5: 'b',   // Fuente de reserva
+        q6: 'c',   // 20 minutos
+        q7: 'c',   // Ventiladores a máximas revoluciones para comprobación
+        q8: 'b',   // Advertencia / atención
+        q9: 'b',   // Gestión fuera de banda (OOB)
+        q10: 'a',  // Servidores web / alta densidad
+        q11: 'b',  // Pulsera y talonera antiestática
+        q12: 'b',  // Copia exacta en memoria (Memory Mirroring)
+        q13: 'c',  // Identificar físicamente la máquina en el rack
+        q14: 'b',  // RAID
+        q15: 'b'   // Cambiar credenciales por defecto
+    };
+
+    // Descripciones para feedback (texto amigable)
+    const answerDescriptions = {
+        q1: "B) 19 pulgadas: ancho estándar para bastidores de equipos rackeables.",
+        q2: "B) 1U = 1.75 pulgadas (44.45 mm) según IEC 60297.",
+        q3: "C) Memoria ECC detecta y corrige errores de bits, esencial en servidores.",
+        q4: "C) Hot-swap permite reemplazar componentes sin apagar el servidor.",
+        q5: "B) Redundancia N+1 o 1+1: una fuente de reserva ante fallos.",
+        q6: "C) Aproximadamente 20 minutos de autocomprobaciones (POST avanzado).",
+        q7: "C) Los ventiladores se ponen al 100% al arrancar para verificar su correcto funcionamiento.",
+        q8: "B) LED ámbar = advertencia o atención no crítica.",
+        q9: "B) Gestión fuera de banda (OOB) permite control remoto incluso sin SO.",
+        q10: "A) 1U ideal para alta densidad en servidores web/front-end.",
+        q11: "B) Pulsera antiestática + talonera antiestática contra descargas.",
+        q12: "B) Memory Mirroring crea una copia exacta de datos en RAM para redundancia.",
+        q13: "C) Botón de localización activa una luz para identificar el servidor en el rack.",
+        q14: "B) RAID distribuye datos con tolerancia a fallos de discos.",
+        q15: "B) Cambiar contraseñas por defecto de gestión es una práctica de seguridad crítica."
+    };
+
+    function getSelectedAnswers() {
+        let answers = {};
+        for (let i = 1; i <= 15; i++) {
+            const name = `q${i}`;
+            const selected = document.querySelector(`input[name="${name}"]:checked`);
+            answers[name] = selected ? selected.value : null;
+        }
+        return answers;
+    }
+
+    function evaluateQuiz() {
+        const userAnswers = getSelectedAnswers();
+        let correctCount = 0;
+        let feedbackHtml = '';
+
+        for (let i = 1; i <= 15; i++) {
+            const qName = `q${i}`;
+            const userVal = userAnswers[qName];
+            const correctVal = correctAnswers[qName];
+            const isCorrect = (userVal === correctVal);
+            if (isCorrect) correctCount++;
+
+            const statusIcon = isCorrect ? '✅' : '❌';
+            const statusClass = isCorrect ? 'correct-badge' : 'incorrect-badge';
+            const userDisplay = userVal ? userVal.toUpperCase() : 'Sin responder';
+            const correctDisplay = correctVal.toUpperCase();
+
+            feedbackHtml += `
+                <div class="feedback-item">
+                    <span style="min-width: 32px;">${statusIcon}</span>
+                    <span><strong>Pregunta ${i}</strong> — </span>
+                    <span class="${statusClass}">${isCorrect ? 'Correcta' : 'Incorrecta'}</span>
+                    <span style="margin-left: auto; font-size:0.75rem;">
+                        Tu respuesta: ${userDisplay} | Correcta: ${correctDisplay}
+                    </span>
+                    <div style="width:100%; margin-top: 5px; color:#b9c7e0; font-size:0.8rem;">
+                        📖 ${answerDescriptions[qName]}
+                    </div>
+                </div>
+            `;
+        }
+
+        const percent = (correctCount / 15) * 100;
+        let message = '';
+        if (percent >= 90) message = '🏆 ¡Excelente! Dominas la infraestructura de servidores rackeables.';
+        else if (percent >= 70) message = '👍 Muy bien, repasa conceptos como redundancia y gestión OOB.';
+        else if (percent >= 50) message = '📘 Buen intento, revisa las tecnologías RAID, hot-swap y seguridad.';
+        else message = '🔧 Te sugerimos estudiar nuevamente las guías sobre racks, redundancia y mejores prácticas.';
+
+        const resultHtml = `
+            <div class="score-board">
+                <div class="score-text">${correctCount} / 15 correctas</div>
+                <div style="font-size:1.2rem; margin-top:5px;">${Math.round(percent)}% — ${message}</div>
+            </div>
+            <div style="max-height: 380px; overflow-y: auto; padding-right: 5px;">
+                ${feedbackHtml}
+            </div>
+            <hr>
+            <div style="text-align: center; font-size: 0.85rem; margin-top: 8px;">
+                🔁 Puedes reiniciar para volver a intentarlo. ¡Sigue aprendiendo sobre servidores!
+            </div>
+        `;
+
+        const resultDiv = document.getElementById('resultArea');
+        resultDiv.innerHTML = resultHtml;
+        resultDiv.style.display = 'block';
+        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function resetQuiz() {
+        for (let i = 1; i <= 15; i++) {
+            const radios = document.querySelectorAll(`input[name="q${i}"]`);
+            radios.forEach(radio => radio.checked = false);
+        }
+        const resultDiv = document.getElementById('resultArea');
+        resultDiv.style.display = 'none';
+        resultDiv.innerHTML = '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function confirmUnanswered() {
+        let unanswered = [];
+        for (let i = 1; i <= 15; i++) {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            if (!selected) unanswered.push(i);
+        }
+        if (unanswered.length > 0) {
+            return confirm(`⚠️ Aún no has respondido las preguntas: ${unanswered.join(', ')}.\n¿Deseas calificar de todas formas? Las no contestadas se considerarán incorrectas.`);
+        }
+        return true;
+    }
+
+    document.getElementById('submitQuiz').addEventListener('click', () => {
+        if (confirmUnanswered()) {
+            evaluateQuiz();
+        }
+    });
+
+    document.getElementById('resetQuiz').addEventListener('click', () => {
+        resetQuiz();
+    });
+
+    // Hacer que al hacer clic en toda la opción se seleccione el radio
+    const optionDivs = document.querySelectorAll('.option');
+    optionDivs.forEach(opt => {
+        opt.addEventListener('click', (e) => {
+            const radio = opt.querySelector('input[type="radio"]');
+            if (radio && !radio.checked) {
+                radio.checked = true;
+            }
+        });
+    });
+</script>
+</body>
+</html>
